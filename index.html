@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voz do Fato - Notícias da sua região</title>
+    
+    <!-- CSS existentes (manter na ordem atual) -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    
+    <!-- CSS profissional (NOVO) -->
+    <link rel="stylesheet" href="professional.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- SEO Meta Tags Profissionais (NOVO) -->
+    <meta name="description" content="Portal de notícias com informações atualizadas de Olímpia, Barretos, Guaraci e região. Polícia, esportes, política, economia e muito mais.">
+    <meta name="keywords" content="notícias, Olímpia, Barretos, Guaraci, portal de notícias, região, polícia, esportes">
+    <meta name="author" content="Voz do Fato">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Voz do Fato - Notícias da sua região">
+    <meta property="og:description" content="Portal de notícias com informações atualizadas da região">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Voz do Fato">
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Voz do Fato - Notícias da sua região">
+    <meta name="twitter:description" content="Portal de notícias com informações atualizadas da região">
+</head>
+
+<body data-theme="light">
+    <!-- Fixed Buttons -->
+    <div class="fixed-buttons">
+        <button class="theme-toggle" onclick="toggleTheme()" id="theme-toggle">
+            <span class="theme-icon">🌙</span>
+        </button>
+        <button class="scroll-top" onclick="scrollToTop()" id="scroll-top">
+            <span class="scroll-icon">↑</span>
+        </button>
+    </div>
+
+    <header>
+        <div class="header-top">
+                                <div class="container">
+                                    <div class="header-top-content">
+                        <div class="audio-player-container">
+                            <audio id="radio-player" src="https://streaming.cbn.globoradio.globo.com/stream/cbn_sp.mp3"></audio>
+
+                            <div class="minimal-player">
+                                <button class="play"></button>
+                                <div class="progress-bar">
+                                    <div class="progress"></div>
+                                </div>
+                                <span class="time">0:00</span>
+                            </div>
+                        </div>
+                        <div class="date-time">
+                            <span id="current-date"></span>
+                        </div>
+                        
+                                <div class="social-links">
+                                    <a href="https://www.facebook.com/profile.php?id=61578725159841" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                                    <a href="https://www.instagram.com/vozdofato/" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" title="X"><i class="fa-brands fa-square-twitter"></i></a>
+                                    <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div>
+                    </div>
+            </div>
+        </div>
+        <div class="header-main">
+            <div class="container">
+                <div class="header-content" id="header-content">
+                    <div class="logo">Voz do Fato</div>
+                    <div class="search-box" id="search-box">
+                        <input type="text" placeholder="Buscar notícias..." id="search-input">
+                        <button onclick="performSearch()">🔍</button>
+                    </div>
+                    <!-- Mobile Menu Toggle Button -->
+                    <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" id="mobile-menu-toggle">
+                        <span class="hamburger-icon">☰</span>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Container -->
+                <div class="mobile-nav-menu" id="mobile-nav-menu">
+                    <ul>
+                        <li><a href="#" onclick="showSection('home'); closeMobileMenu()">Início</a></li>
+                        <li onclick="toggleDropdown(this)">
+                                <a href="#">
+                                    Cidades
+                                    <span class="dropdown-arrow">▼</span>
+                                </a>
+                            <div class="dropdown">
+                                <a href="#" onclick="showCity('olimpia'); closeMobileMenu()">Olímpia</a>
+                                <a href="#" onclick="showCity('altair'); closeMobileMenu()">Altair</a>
+                                <a href="#" onclick="showCity('guaraci'); closeMobileMenu()">Guaraci</a>
+                                <a href="#" onclick="showCity('barretos'); closeMobileMenu()">Barretos</a>
+                                <a href="#" onclick="showCity('severinia'); closeMobileMenu()">Severínia</a>
+                                <a href="#" onclick="showCity('bebedouro'); closeMobileMenu()">Bebedouro</a>
+                            </div>
+                        </li>
+                        <li><a href="#" onclick="showSection('police'); closeMobileMenu()">Polícia</a></li>
+                        <li><a href="#" onclick="showSection('sports'); closeMobileMenu()">Esportes</a></li>
+                        <li><a href="#" onclick="showSection('politics'); closeMobileMenu()">Política</a></li>
+                        <li><a href="#" onclick="showSection('economy'); closeMobileMenu()">Economia</a></li>
+                        <li><a href="#" onclick="showSection('technology'); closeMobileMenu()">Tecnologia</a></li>
+                        <li><a href="#" onclick="showSection('jobs'); closeMobileMenu()">Empregos</a></li>
+                        <li><a href="#" onclick="showSection('contact'); closeMobileMenu()">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <div class="container">
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#" onclick="showSection('home')">Início</a></li>
+                    <li onclick="toggleDropdown(this)">
+                        <a href="#" onclick="event.preventDefault(); toggleDropdown(this.parentElement)">
+                            Cidades
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <div class="dropdown">
+                            <a href="#" onclick="showCity('olimpia')">Olímpia</a>
+                            <a href="#" onclick="showCity('altair')">Altair</a>
+                            <a href="#" onclick="showCity('guaraci')">Guaraci</a>
+                            <a href="#" onclick="showCity('barretos')">Barretos</a>
+                            <a href="#" onclick="showCity('severinia')">Severínia</a>
+                            <a href="#" onclick="showCity('bebedouro')">Bebedouro</a>
+                        </div>
+                    </li>
+                    <li><a href="#" onclick="showSection('police')">Polícia</a></li>
+                    <li><a href="#" onclick="showSection('sports')">Esportes</a></li>
+                    <li><a href="#" onclick="showSection('politics')">Política</a></li>
+                    <li><a href="#" onclick="showSection('economy')">Economia</a></li>
+                    <li><a href="#" onclick="showSection('technology')">Tecnologia</a></li>
+                    <li><a href="#" onclick="showSection('jobs')">Empregos</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contato</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <div class="content-area">
+                <div class="featured-news">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'><rect width='800' height='400' fill='%23e5e7eb'/><rect x='200' y='150' width='400' height='100' fill='%236b7280'/><text x='400' y='200' text-anchor='middle' font-size='20' fill='white'>Imagem da Notícia Principal</text></svg>" alt="Notícia Principal">
+                    <div class="featured-overlay">
+                        <div class="featured-category">DESTAQUE</div>
+                        <h1 class="featured-title">Nova funcionalidade implementada no portal - Sistema totalmente funcional</h1>
+                        <div class="featured-meta">Por Redação Voz do Fato • 21 de Agosto, 2025 • 14:30</div>
+                    </div>
+                </div>
+
+                <div class="news-list" id="news-content">
+                    <h2 class="section-title">Últimas Notícias</h2>
+                    
+                    <div class="news-item">
+                        <div class="news-thumb">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='100' viewBox='0 0 150 100'><rect width='150' height='100' fill='%23ddd6fe'/><text x='75' y='50' text-anchor='middle' font-size='12' fill='%235b21b6'>Polícia</text></svg>" alt="Notícia">
+                        </div>
+                        <div class="news-content">
+                            <h3>Operação policial prende suspeitos de furto na região</h3>
+                            <p class="news-excerpt">Ação conjunta entre as polícias civil e militar resultou na prisão de três indivíduos suspeitos de cometer furtos em estabelecimentos comerciais...</p>
+                            <div class="news-meta">
+                                <span>📍 Olímpia</span>
+                                <span>🕘 Há 2 horas</span>
+                                <span>👁 245 visualizações</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-thumb">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='100' viewBox='0 0 150 100'><rect width='150' height='100' fill='%23dcfce7'/><text x='75' y='50' text-anchor='middle' font-size='12' fill='%23166534'>Esportes</text></svg>" alt="Notícia">
+                        </div>
+                        <div class="news-content">
+                            <h3>Time local conquista título do campeonato regional</h3>
+                            <p class="news-excerpt">Equipe de futebol da cidade se sagrou campeã após vencer por 3x1 na final disputada no estádio municipal...</p>
+                            <div class="news-meta">
+                                <span>📍 Barretos</span>
+                                <span>🕘 Há 4 horas</span>
+                                <span>👁 387 visualizações</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-thumb">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='100' viewBox='0 0 150 100'><rect width='150' height='100' fill='%23fef3c7'/><text x='75' y='50' text-anchor='middle' font-size='12' fill='%2392400e'>Economia</text></svg>" alt="Notícia">
+                        </div>
+                        <div class="news-content">
+                            <h3>Novo supermercado gera 50 empregos na região</h3>
+                            <p class="news-excerpt">Inauguração de grande rede varejista movimenta economia local e oferece oportunidades de trabalho para moradores...</p>
+                            <div class="news-meta">
+                                <span>📍 Guaraci</span>
+                                <span>🕘 Há 6 horas</span>
+                                <span>👁 156 visualizações</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="news-thumb">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='100' viewBox='0 0 150 100'><rect width='150' height='100' fill='%23fce7f3'/><text x='75' y='50' text-anchor='middle' font-size='12' fill='%239d174d'>Saúde</text></svg>" alt="Notícia">
+                        </div>
+                        <div class="news-content">
+                            <h3>Campanha de vacinação atinge meta estabelecida</h3>
+                            <p class="news-excerpt">Secretaria de Saúde comemora sucesso da campanha que imunizou mais de 80% da população alvo...</p>
+                            <div class="news-meta">
+                                <span>📍 Severínia</span>
+                                <span>🕘 Há 8 horas</span>
+                                <span>👁 203 visualizações</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <!-- Weather Widget -->
+                <div class="widget">
+                    <div class="widget-header">Clima Hoje</div>
+                    <div class="widget-content">
+                        <div class="weather-info">
+                            <div class="weather-desc">Olímpia - SP</div>
+                            <div class="weather-main">25°C</div>
+                            <div class="weather-desc">Parcialmente nublado</div>
+                            <div class="weather-details">
+                                <div>💧 Umidade: 65%</div>
+                                <div>💨 Vento: 12 km/h</div>
+                                <div>🌅 Nascer: 06:45</div>
+                                <div>🌇 Pôr: 18:20</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Most Read -->
+                <div class="widget">
+                    <div class="widget-header">Mais Lidas</div>
+                    <div class="widget-content">
+                        <div class="most-read-item">
+                            <div class="most-read-number">1</div>
+                            <div class="most-read-content">
+                                <h4>Acidente na rodovia deixa trânsito lento</h4>
+                                <div class="most-read-meta">1.2k visualizações</div>
+                            </div>
+                        </div>
+                        <div class="most-read-item">
+                            <div class="most-read-number">2</div>
+                            <div class="most-read-content">
+                                <h4>Prefeitura anuncia obras de pavimentação</h4>
+                                <div class="most-read-meta">890 visualizações</div>
+                            </div>
+                        </div>
+                        <div class="most-read-item">
+                            <div class="most-read-number">3</div>
+                            <div class="most-read-content">
+                                <h4>Festival de inverno movimenta turismo</h4>
+                                <div class="most-read-meta">674 visualizações</div>
+                            </div>
+                        </div>
+                        <div class="most-read-item">
+                            <div class="most-read-number">4</div>
+                            <div class="most-read-content">
+                                <h4>Novo posto de saúde será inaugurado</h4>
+                                <div class="most-read-meta">523 visualizações</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advertisement -->
+                <div class="widget">
+                    <div class="widget-header">Publicidade</div>
+                    <div class="widget-content">
+                        <div style="background: #f3f4f6; height: 250px; display: flex; align-items: center; justify-content: center; border-radius: 8px; color: #6b7280;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 48px; margin-bottom: 10px;">📢</div>
+                                <div>Espaço Publicitário</div>
+                                <div style="font-size: 14px; margin-top: 5px;">300x250px</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="widget">
+                    <div class="widget-header">Newsletter</div>
+                    <div class="widget-content">
+                        <p style="margin-bottom: 15px; font-size: 14px;">Receba as principais notícias direto no seu e-mail:</p>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <input type="email" placeholder="Seu e-mail" style="padding: 10px; border: 1px solid #ddd; border-radius: 5px; outline: none;">
+                            <button onclick="alert('Inscrição realizada!')" style="background: #ef4444; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold;">Inscrever-se</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+    <div class="footer-section">
+        <h3>Voz do Fato</h3>
+        <p>Seu portal de notícias da região, trazendo informação de qualidade 24 horas por dia.</p>
+        <BR>
+        <div style="margin-top: 15px;">
+            <a href="#" style="margin-right: 15px;">📧 contato@vozdofato.com</a><br>
+            <a href="#" style="margin-top: 5px; display: inline-block;">📱 (17) 3000-0000</a>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61578725159841" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/vozdofato" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" title="X"><i class="fa-brands fa-square-twitter"></i></a>
+                <a href="#" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-section">
+        <h3>Cidades</h3>
+        <ul>
+            <li><a href="#" onclick="showCity('olimpia')">Olímpia</a></li>
+            <li><a href="#" onclick="showCity('altair')">Altair</a></li>
+            <li><a href="#" onclick="showCity('guaraci')">Guaraci</a></li>
+            <li><a href="#" onclick="showCity('barretos')">Barretos</a></li>
+            <li><a href="#" onclick="showCity('severinia')">Severínia</a></li>
+            <li><a href="#" onclick="showCity('bebedouro')">Bebedouro</a></li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>Seções</h3>
+        <ul>
+            <li><a href="#" onclick="showSection('police')">Polícia</a></li>
+            <li><a href="#" onclick="showSection('sports')">Esportes</a></li>
+            <li><a href="#" onclick="showSection('politics')">Política</a></li>
+            <li><a href="#" onclick="showSection('economy')">Economia</a></li>
+            <li><a href="#" onclick="showSection('technology')">Tecnologia</a></li>
+            <li><a href="#" onclick="showSection('jobs')">Empregos</a></li>
+        </ul>
+    </div>
+    <div class="footer-section">
+        <h3>Links Úteis</h3>
+        <ul>
+            <li><a href="#" onclick="alert('Página Sobre Nós')">Sobre Nós</a></li>
+            <li><a href="#" onclick="alert('Política de Privacidade')">Política de Privacidade</a></li>
+            <li><a href="#" onclick="alert('Termos de Uso')">Termos de Uso</a></li>
+            <li><a href="#" onclick="alert('Anuncie Conosco')">Anuncie Conosco</a></li>
+            <li><a href="#" onclick="alert('Fale Conosco')">Fale Conosco</a></li>
+        </ul>
+    </div>
+</div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Voz do Fato. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+
+    <script src="professional.js"></script>
+
+    <script>
+        // Este script é opcional - apenas para personalizar ainda mais
+        document.addEventListener('DOMContentLoaded', function() {
+            // Exemplo: mostrar notificação de boas-vindas
+            setTimeout(() => {
+                if (window.ToastManager) {
+                    ToastManager.show('Bem-vindo ao Voz do Fato!', 'info', 2000);
+                }
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

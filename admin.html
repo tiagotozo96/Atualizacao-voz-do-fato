@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração - Voz do Fato</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="professional.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Admin-specific styles */
+        .admin-header {
+            background: linear-gradient(135deg, #dc2626, #ef4444);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .admin-nav {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        
+        .admin-nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .admin-nav li {
+            flex: 1;
+        }
+        
+        .admin-nav a {
+            display: block;
+            padding: 15px;
+            text-align: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            border-right: 1px solid var(--border-color);
+            transition: background-color 0.2s;
+        }
+        
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .admin-nav li:last-child a {
+            border-right: none;
+        }
+        
+        .admin-section {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .admin-section h2 {
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+        }
+        
+        .btn-secondary {
+            background: #6b7280;
+        }
+        
+        .btn-secondary:hover {
+            background: #4b5563;
+        }
+        
+        .news-list-admin {
+            margin-top: 20px;
+        }
+        
+        .news-item-admin {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .news-content-admin {
+            flex: 1;
+        }
+        
+        .news-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: var(--accent-color);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .subscribers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .subscribers-table th,
+        .subscribers-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .subscribers-table th {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .subscribers-table td {
+            color: var(--text-secondary);
+        }
+        
+        .status-active {
+            color: #10b981;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            color: #f59e0b;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-nav ul {
+                flex-direction: column;
+            }
+            
+            .admin-nav a {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .admin-nav li:last-child a {
+                border-bottom: none;
+            }
+            
+            .news-item-admin {
+                flex-direction: column;
+            }
+            
+            .news-actions {
+                margin-left: 0;
+                margin-top: 15px;
+                justify-content: flex-start;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="admin-header">
+        <div class="container">
+            <h1>🛡 Painel de Administração - Voz do Fato</h1>
+            <p>Gerencie seu portal de notícias de forma profissional</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <nav class="admin-nav">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" onclick="showAdminSection('dashboard')">Dashboard</a></li>
+                <li><a href="#news" class="nav-link" onclick="showAdminSection('news')">Notícias</a></li>
+                <li><a href="#subscribers" class="nav-link" onclick="showAdminSection('subscribers')">Newsletter</a></li>
+                <li><a href="#analytics" class="nav-link" onclick="showAdminSection('analytics')">Analytics</a></li>
+                <li><a href="#settings" class="nav-link" onclick="showAdminSection('settings')">Configurações</a></li>
+            </ul>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="admin-section">
+            <h2>📊 Dashboard Geral</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-news">12</span>
+                    <div class="stat-label">Notícias Publicadas</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-subscribers">247</span>
+                    <div class="stat-label">Assinantes Newsletter</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-views">1,543</span>
+                    <div class="stat-label">Visualizações Hoje</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-comments">89</span>
+                    <div class="stat-label">Comentários</div>
+                </div>
+            </div>
+
+            <div class="analytics-dashboard">
+                <div class="analytics-header">
+                    <h3>Atividade Recente</h3>
+                    <button class="btn btn-secondary" onclick="refreshDashboard()">Atualizar</button>
+                </div>
+                
+                <div class="activity-feed" id="activity-feed">
+                    <div class="activity-item">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Nova notícia publicada: "Operação policial prende suspeitos"</span>
+                        <small>Há 2 horas</small>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Novo assinante da newsletter: joao@email.com</span>
+                        <small>Há 3 horas</small>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-comment"></i>
+                        <span>Novo comentário na notícia sobre esportes</span>
+                        <small>Há 5 horas</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Management Section -->
+        <section id="news" class="admin-section" style="display: none;">
+            <h2>📰 Gerenciar Notícias</h2>
+            
+            <form id="news-form" onsubmit="handleNewsSubmit(event)">
+                <div class="form-group">
+                    <label for="news-title">Título da Notícia</label>
+                    <input type="text" id="news-title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-category">Categoria</label>
+                    <select id="news-category" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="police">Polícia</option>
+                        <option value="sports">Esportes</option>
+                        <option value="politics">Política</option>
+                        <option value="economy">Economia</option>
+                        <option value="technology">Tecnologia</option>
+                        <option value="jobs">Empregos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-city">Cidade</label>
+                    <select id="news-city" required>
+                        <option value="">Selecione uma cidade</option>
+                        <option value="olimpia">Olímpia</option>
+                        <option value="barretos">Barretos</option>
+                        <option value="guaraci">Guaraci</option>
+                        <option value="altair">Altair</option>
+                        <option value="severinia">Severínia</option>
+                        <option value="bebedouro">Bebedouro</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-excerpt">Resumo</label>
+                    <textarea id="news-excerpt" placeholder="Breve descrição da notícia..." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-content">Conteúdo Completo</label>
+                    <textarea id="news-content" placeholder="Conteúdo completo da notícia..." style="height: 200px;" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="news-author">Autor</label>
+                    <input type="text" id="news-author" value="Redação Voz do Fato" required>
+                </div>
+                
+                <button type="submit" class="btn">Publicar Notícia</button>
+                <button type="button" class="btn btn-secondary" onclick="clearNewsForm()">Limpar</button>
+            </form>
+            
+            <div class="news-list-admin" id="news-list-admin">
+                <!-- Notícias serão carregadas aqui -->
+            </div>
+        </section>
+
+        <!-- Newsletter Management Section -->
+        <section id="subscribers" class="admin-section" style="display: none;">
+            <h2>📧 Gerenciar Newsletter</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="confirmed-subscribers">189</span>
+                    <div class="stat-label">Confirmados</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="pending-subscribers">58</span>
+                    <div class="stat-label">Pendentes</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="unsubscribed">12</span>
+                    <div class="stat-label">Descadastrados</div>
+                </div>
+            </div>
+            
+            <table class="subscribers-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Nome</th>
+                        <th>Data de Inscrição</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="subscribers-list">
+                    <!-- Subscribers serão carregados aqui -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analytics" class="admin-section" style="display: none;">
+            <h2>📈 Analytics Detalhado</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="pageviews-today">1,543</span>
+                    <div class="stat-label">Visualizações Hoje</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="unique-visitors">892</span>
+                    <div class="stat-label">Visitantes Únicos</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="avg-time">3:24</span>
+                    <div class="stat-label">Tempo Médio</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="bounce-rate">32%</span>
+                    <div class="stat-label">Taxa de Rejeição</div>
+                </div>
+            </div>
+            
+            <div class="analytics-dashboard">
+                <h3>Páginas Mais Visitadas</h3>
+                <div id="top-pages"></div>
+            </div>
+            
+            <div class="analytics-dashboard">
+                <h3>Relatório Completo</h3>
+                <button class="btn" onclick="generateAnalyticsReport()">Gerar Relatório</button>
+                <div id="analytics-report"></div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings" class="admin-section" style="display: none;">
+            <h2>⚙️ Configurações do Site</h2>
+            
+            <form id="settings-form" onsubmit="handleSettingsSubmit(event)">
+                <div class="form-group">
+                    <label for="site-title">Título do Site</label>
+                    <input type="text" id="site-title" value="Voz do Fato">
+                </div>
+                
+                <div class="form-group">
+                    <label for="site-description">Descrição do Site</label>
+                    <textarea id="site-description">Portal de notícias com informações atualizadas da região.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Email de Contato</label>
+                    <input type="email" id="contact-email" value="contato@vozdofato.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-phone">Telefone de Contato</label>
+                    <input type="tel" id="contact-phone" value="(17) 3000-0000">
+                </div>
+                
+                <div class="form-group">
+                    <label for="social-facebook">Facebook URL</label>
+                    <input type="url" id="social-facebook" value="https://www.facebook.com/profile.php?id=61578725159841">
+                </div>
+                
+                <div class="form-group">
+                    <label for="social-instagram">Instagram URL</label>
+                    <input type="url" id="social-instagram" value="https://www.instagram.com/vozdofato/">
+                </div>
+                
+                <button type="submit" class="btn">Salvar Configurações</button>
+                <button type="button" class="btn btn-secondary" onclick="resetSettings()">Restaurar Padrão</button>
+            </form>
+            
+            <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                <h3>Backup e Restauração</h3>
+                <button class="btn" onclick="downloadBackup()">Download Backup</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('backup-file').click()">Restaurar Backup</button>
+                <input type="file" id="backup-file" accept=".json" style="display: none;" onchange="handleBackupRestore(event)">
+            </div>
+        </section>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="professional.js"></script>
+    <script>
+        // Admin Panel JavaScript
+        
+        // Navigation between sections
+        function showAdminSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[onclick="showAdminSection('${sectionId}')"]`).classList.add('active');
+            
+            // Load section-specific data
+            loadSectionData(sectionId);
+        }
+        
+        // Load data for each section
+        function loadSectionData(sectionId) {
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'news':
+                    loadNewsList();
+                    break;
+                case 'subscribers':
+                    loadSubscribersList();
+                    break;
+                case 'analytics':
+                    loadAnalyticsData();
+                    break;
+            }
+        }
+        
+        // Dashboard data loading
+        function loadDashboardData() {
+            // Simulate loading real data
+            document.getElementById('total-news').textContent = getNewsCount();
+            document.getElementById('total-subscribers').textContent = getSubscribersCount();
+            document.getElementById('total-views').textContent = getTodayViews();
+            document.getElementById('total-comments').textContent = getCommentsCount();
+        }
+        
+        function getNewsCount() {
+            const news = JSON.parse(localStorage.getItem('admin_news') || '[]');
+            return news.length;
+        }
+        
+        function getSubscribersCount() {
+            const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+            return subscribers.length;
+        }
+        
+        function getTodayViews() {
+            if (window.analytics) {
+                const report = window.analytics.getAnalyticsReport();
+                return report.today || 0;
+            }
+            return Math.floor(Math.random() * 2000) + 500; // Simulated data
+        }
+        
+        function getCommentsCount() {
+            const comments = JSON.parse(localStorage.getItem('news_comments') || '{}');
+            let total = 0;
+            Object.values(comments).forEach(newsComments => {
+                total += newsComments.length;
+            });
+            return total;
+        }
+        
+        // News management
+        function handleNewsSubmit(event) {
+            event.preventDefault();
+            
+            const newsData = {
+                id: Date.now(),
+                title: document.getElementById('news-title').value,
+                category: document.getElementById('news-category').value,
+                city: document.getElementById('news-city').value,
+                excerpt: document.getElementById('news-excerpt').value,
+                content: document.getElementById('news-content').value,
+                author: document.getElementById('news-author').value,
+                publishDate: new Date().toISOString(),
+                status: 'published'
+            };
+            
+            const existingNews = JSON.parse(localStorage.getItem('admin_news') || '[]');
+            existingNews.push(newsData);
+            localStorage.setItem('admin_news', JSON.stringify(existingNews));
+            
+            showToast('Notícia publicada com sucesso!', 'success');
+            clearNewsForm();
+            loadNewsList();
+            loadDashboardData(); // Update dashboard stats
+        }
+        
+        function clearNewsForm() {
+            document.getElementById('news-form').reset();
+        }
+        
+        function loadNewsList() {
+            const news = JSON.parse(localStorage.getItem('admin_news') || '[]');
+            const container = document.getElementById('news-list-admin');
+            
+            if (news.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 20px;">Nenhuma notícia publicada ainda.</p>';
+                return;
+            }
+            
+            const newsHTML = news.map(item => `
+                <div class="news-item-admin">
+                    <div class="news-content-admin">
+                        <h4>${item.title}</h4>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin: 5px 0;">
+                            ${item.category} • ${item.city} • ${new Date(item.publishDate).toLocaleDateString('pt-BR')}
+                        </p>
+                        <p style="color: var(--text-secondary);">${item.excerpt}</p>
+                    </div>
+                    <div class="news-actions">
+                        <button class="btn btn-small" onclick="editNews(${item.id})">Editar</button>
+                        <button class="btn btn-secondary btn-small" onclick="deleteNews(${item.id})">Excluir</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = newsHTML;
+        }
+        
+        function editNews(id) {
+            const news = JSON.parse(localStorage.getItem('admin_news') || '[]');
+            const newsItem = news.find(item => item.id === id);
+            
+            if (newsItem) {
+                document.getElementById('news-title').value = newsItem.title;
+                document.getElementById('news-category').value = newsItem.category;
+                document.getElementById('news-city').value = newsItem.city;
+                document.getElementById('news-excerpt').value = newsItem.excerpt;
+                document.getElementById('news-content').value = newsItem.content;
+                document.getElementById('news-author').value = newsItem.author;
+                
+                showToast('Notícia carregada para edição', 'info');
+                deleteNews(id); // Remove the old version
+            }
+        }
+        
+        function deleteNews(id) {
+            if (confirm('Tem certeza que deseja excluir esta notícia?')) {
+                const news = JSON.parse(localStorage.getItem('admin_news') || '[]');
+                const filteredNews = news.filter(item => item.id !== id);
+                localStorage.setItem('admin_news', JSON.stringify(filteredNews));
+                
+                showToast('Notícia excluída com sucesso!', 'success');
+                loadNewsList();
+                loadDashboardData();
+            }
+        }
+        
+        // Subscribers management
+        function loadSubscribersList() {
+            const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+            const tbody = document.getElementById('subscribers-list');
+            
+            if (subscribers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-secondary);">Nenhum assinante encontrado.</td></tr>';
+                return;
+            }
+            
+            const subscribersHTML = subscribers.map(sub => `
+                <tr>
+                    <td>${sub.email}</td>
+                    <td>${sub.name || 'Não informado'}</td>
+                    <td>${new Date(sub.subscribeDate).toLocaleDateString('pt-BR')}</td>
+                    <td class="${sub.confirmed ? 'status-active' : 'status-pending'}">
+                        ${sub.confirmed ? 'Confirmado' : 'Pendente'}
+                    </td>
+                    <td>
+                        <button class="btn btn-secondary btn-small" onclick="removeSubscriber('${sub.id}')">Remover</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            tbody.innerHTML = subscribersHTML;
+            
+            // Update stats
+            const confirmed = subscribers.filter(sub => sub.confirmed).length;
+            const pending = subscribers.filter(sub => !sub.confirmed).length;
+            
+            document.getElementById('confirmed-subscribers').textContent = confirmed;
+            document.getElementById('pending-subscribers').textContent = pending;
+        }
+        
+        function removeSubscriber(id) {
+            if (confirm('Tem certeza que deseja remover este assinante?')) {
+                const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+                const filteredSubs = subscribers.filter(sub => sub.id !== id);
+                localStorage.setItem('newsletter_subscribers', JSON.stringify(filteredSubs));
+                
+                showToast('Assinante removido com sucesso!', 'success');
+                loadSubscribersList();
+                loadDashboardData();
+            }
+        }
+        
+        // Analytics
+        function loadAnalyticsData() {
+            if (window.analytics) {
+                const report = window.analytics.getAnalyticsReport();
+                
+                document.getElementById('pageviews-today').textContent = report.today;
+                document.getElementById('unique-visitors').textContent = Math.floor(report.today * 0.6);
+                document.getElementById('avg-time').textContent = '3:24';
+                document.getElementById('bounce-rate').textContent = '32%';
+                
+                // Top pages
+                const topPagesContainer = document.getElementById('top-pages');
+                const topPagesHTML = report.topPages.map(page => `
+                    <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-color);">
+                        <span>${page.item}</span>
+                        <span>${page.count} visualizações</span>
+                    </div>
+                `).join('');
+                
+                topPagesContainer.innerHTML = topPagesHTML || '<p>Nenhum dado disponível.</p>';
+            }
+        }
+        
+        function generateAnalyticsReport() {
+            if (window.analytics) {
+                const report = window.analytics.getAnalyticsReport();
+                const reportContainer = document.getElementById('analytics-report');
+                
+                reportContainer.innerHTML = `
+                    <div style="background: var(--bg-primary); padding: 20px; border-radius: 8px; margin-top: 15px;">
+                        <h4>Relatório Detalhado</h4>
+                        <p><strong>Total de eventos:</strong> ${report.total}</p>
+                        <p><strong>Eventos hoje:</strong> ${report.today}</p>
+                        <p><strong>Page views:</strong> ${report.pageViews}</p>
+                        <p><strong>Interações:</strong> ${report.interactions}</p>
+                        
+                        <h5 style="margin-top: 20px;">Top 5 Páginas:</h5>
+                        ${report.topPages.map(p => `<p>• ${p.item}: ${p.count} visualizações</p>`).join('')}
+                        
+                        <h5 style="margin-top: 20px;">Top 5 Interações:</h5>
+                        ${report.topInteractions.map(i => `<p>• ${i.item}: ${i.count} interações</p>`).join('')}
+                    </div>
+                `;
+            }
+        }
+        
+        // Settings
+        function handleSettingsSubmit(event) {
+            event.preventDefault();
+            
+            const settings = {
+                siteTitle: document.getElementById('site-title').value,
+                siteDescription: document.getElementById('site-description').value,
+                contactEmail: document.getElementById('contact-email').value,
+                contactPhone: document.getElementById('contact-phone').value,
+                socialFacebook: document.getElementById('social-facebook').value,
+                socialInstagram: document.getElementById('social-instagram').value
+            };
+            
+            localStorage.setItem('site_settings', JSON.stringify(settings));
+            showToast('Configurações salvas com sucesso!', 'success');
+        }
+        
+        function resetSettings() {
+            if (confirm('Tem certeza que deseja restaurar as configurações padrão?')) {
+                localStorage.removeItem('site_settings');
+                document.getElementById('settings-form').reset();
+                showToast('Configurações restauradas!', 'info');
+            }
+        }
+        
+        // Backup functions
+        function downloadBackup() {
+            const data = {
+                news: JSON.parse(localStorage.getItem('admin_news') || '[]'),
+                subscribers: JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]'),
+                comments: JSON.parse(localStorage.getItem('news_comments') || '{}'),
+                settings: JSON.parse(localStorage.getItem('site_settings') || '{}'),
+                analytics: JSON.parse(localStorage.getItem('vozdofato_analytics') || '[]'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(dataBlob);
+            
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `vozdofato_backup_${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            
+            URL.revokeObjectURL(url);
+            showToast('Backup realizado com sucesso!', 'success');
+        }
+        
+        function handleBackupRestore(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    // Restore data
+                    if (data.news) localStorage.setItem('admin_news', JSON.stringify(data.news));
+                    if (data.subscribers) localStorage.setItem('newsletter_subscribers', JSON.stringify(data.subscribers));
+                    if (data.comments) localStorage.setItem('news_comments', JSON.stringify(data.comments));
+                    if (data.settings) localStorage.setItem('site_settings', JSON.stringify(data.settings));
+                    if (data.analytics) localStorage.setItem('vozdofato_analytics', JSON.stringify(data.analytics));
+                    
+                    showToast('Backup restaurado com sucesso!', 'success');
+                    
+                    // Refresh current section
+                    const activeSection = document.querySelector('.nav-link.active').getAttribute('onclick').match(/'([^']+)'/)[1];
+                    loadSectionData(activeSection);
+                    
+                } catch (error) {
+                    showToast('Erro ao restaurar backup. Arquivo inválido.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        // Utility functions
+        function refreshDashboard() {
+            loadDashboardData();
+            showToast('Dashboard atualizado!', 'info');
+        }
+        
+        function showToast(message, type = 'info') {
+            if (window.ToastManager) {
+                window.ToastManager.show(message, type);
+            } else {
+                alert(message);
+            }
+        }
+        
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            
+            // Load saved settings
+            const savedSettings = JSON.parse(localStorage.getItem('site_settings') || '{}');
+            if (Object.keys(savedSettings).length > 0) {
+                Object.keys(savedSettings).forEach(key => {
+                    const field = document.getElementById(key.replace(/([A-Z])/g, '-$1').toLowerCase());
+                    if (field) field.value = savedSettings[key];
+                });
+            }
+            
+            console.log('Admin Panel initialized successfully!');
+        });
+    </script>
+</body>
+</html>
